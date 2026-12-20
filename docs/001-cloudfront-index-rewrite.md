@@ -6,14 +6,14 @@
 **From:** Ron (via Computer)
 **Date:** 2026-04-21
 **Repo impacted:** `aws-master-tf` (Terraform module that provisions the `ai-news-dashboard` distribution)
-**Related repo (FYI, no changes needed there):** [mojosailor/ai-news-dashboard](https://github.com/mojosailor/ai-news-dashboard)
+**Related repo (FYI, no changes needed there):** [flux-lab-org/ai-news-dashboard](https://github.com/flux-lab-org/ai-news-dashboard)
 **AWS account:** `992382519644` · **Region for bucket:** `us-east-1` · **CloudFront functions live in:** `us-east-1`
 
 ---
 
 ## Problem
 
-After shipping the dated archive feature ([PR #3](https://github.com/mojosailor/ai-news-dashboard/pull/3), merged & deployed 2026-04-21 13:55 UTC), the site's CloudFront distribution returns `403 AccessDenied` for "directory" URLs because the distribution has no default root object and no viewer-request rewrite for subfolder `index.html` resolution.
+After shipping the dated archive feature ([PR #3](https://github.com/flux-lab-org/ai-news-dashboard/pull/3), merged & deployed 2026-04-21 13:55 UTC), the site's CloudFront distribution returns `403 AccessDenied` for "directory" URLs because the distribution has no default root object and no viewer-request rewrite for subfolder `index.html` resolution.
 
 ### Current behavior (verified via `curl -sI`)
 
@@ -57,7 +57,7 @@ CloudFront Functions are cheaper and faster than Lambda@Edge and sufficient here
 resource "aws_cloudfront_function" "index_rewrite" {
   name    = "ai-news-dashboard-index-rewrite"
   runtime = "cloudfront-js-2.0"
-  comment = "Rewrite / and /folder/ to /index.html so S3 origin serves directory indexes. See handoff-kiro-cloudfront-index-rewrite.md in mojosailor/ai-news-dashboard."
+  comment = "Rewrite / and /folder/ to /index.html so S3 origin serves directory indexes. See handoff-kiro-cloudfront-index-rewrite.md in flux-lab-org/ai-news-dashboard."
   publish = true
   code    = <<-EOT
     function handler(event) {
@@ -157,7 +157,7 @@ The function itself can live unused; it only executes when associated.
 ## Context / background
 
 - The dashboard repo now has `html/index.html` (today), `html/archive/index.html` (searchable browser), `html/archive/YYYY-MM-DD.html` (dated snapshots), and `html/archive/manifest.json` (search index, rebuilt by CI on every deploy).
-- Deploy workflow: [.github/workflows/deploy.yml](https://github.com/mojosailor/ai-news-dashboard/blob/main/.github/workflows/deploy.yml) — assumes role `arn:aws:iam::992382519644:role/ai-news-dashboard-deploy`, syncs `html/` to `s3://ai-news-dashboard-992382519644/`, invalidates `/*`.
+- Deploy workflow: [.github/workflows/deploy.yml](https://github.com/flux-lab-org/ai-news-dashboard/blob/main/.github/workflows/deploy.yml) — assumes role `arn:aws:iam::992382519644:role/ai-news-dashboard-deploy`, syncs `html/` to `s3://ai-news-dashboard-992382519644/`, invalidates `/*`.
 - `CF_DISTRIBUTION_ID` is stored as a GitHub Actions secret on the repo — grab it from there (or from the Terraform output) if you need it for manual invalidation testing.
 - Librarian daily workflow: edit `html/index.html`, `cp` it to `html/archive/$(date -u +%F).html`, commit, push. No Terraform changes needed per-day — this is a one-time infra fix.
 
