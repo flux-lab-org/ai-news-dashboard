@@ -1,9 +1,7 @@
 # FEATURES.md — ai-news-dashboard
 
 Maps the dashboard's actual features to the exact checks/commands that verify them, and
-is candid about what each check does and does not catch. Added under [FLU-1545].
-
-[FLU-1545]: https://paperclip.flux-lab.ai/FLU/issues/FLU-1545
+is candid about what each check does and does not catch. Added under FLU-1545.
 
 | Feature | Verified by | Command | What it actually checks | Known gap |
 |---|---|---|---|---|
