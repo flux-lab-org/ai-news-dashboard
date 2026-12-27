@@ -1,0 +1,15 @@
+# CODEOWNERS — ai-news-dashboard
+#
+# FLU-3857 Wave 0 (Ron, Dec 21 2026): path-scoped ownership. Routine site,
+# docs, scripts and hygiene PRs do not request Ron. Every PR still needs one
+# independent non-author agent approval (branch rulesets require 1 approving
+# review; require_code_owner_review is currently off).
+#
+# @mojosailor is Ron's GitHub account in flux-lab-org. Ron stays the owner only
+# for the high-risk paths below, which all exist in this repo.
+
+# The ownership file itself.
+/.github/CODEOWNERS @mojosailor
+
+# Deploy workflow (publishes the dashboard to S3/CloudFront).
+/.github/workflows/deploy.yml @mojosailor
