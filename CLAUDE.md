@@ -233,7 +233,7 @@ A B+ edition deployed beats an A+ edition stuck waiting for "more news."
 - **Region:** `us-east-1`
 - **GitHub:** Do not use an operator GitHub connector, an operator `~/.config/gh`, or `gh auth token` / `gh auth setup-git` / `gh auth git-credential`. Use this agent's own App identity, or stop. The rule: [Credential identity](https://github.com/flux-lab-org/model-context/blob/main/agent-init/conventions.md#credential-identity).
 
-Do not run `gh auth token`, `gh auth setup-git`, or `gh auth git-credential`. A missing App identity is a stop, not a prompt to use whatever session is already logged in.
+Never run `gh auth status` — it is known to fail in some environments and the auth check isn't needed if normal `gh` commands work. A missing App identity is a stop, not a prompt to use whatever session is already logged in.
 
 ---
 
@@ -265,6 +265,7 @@ Do not run `gh auth token`, `gh auth setup-git`, or `gh auth git-credential`. A 
 
 ## History
 
+- **2026-12-29** Credential identity pointer (FLU-4189). Do not use an operator Infisical, `gh`, 1Password, or GPG session.
 - **2026-04-20** Initial deploy via Perplexity Computer scheduled task (cron id `4ab17d93`, `0 8 * * *` UTC = 04:00 ET).
 - **2026-04-22** First successful auto-deploy (PR-gated at the time).
 - **2026-04-27** Atomic REPORT swap pattern adopted after a multi-line edit corrupted `index.html`.
