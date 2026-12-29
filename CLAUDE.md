@@ -226,14 +226,14 @@ A B+ edition deployed beats an A+ edition stuck waiting for "more news."
 
 - **Local workspace:** `/home/user/workspace/ai-news-dashboard`
 - **GitHub remote:** `https://github.com/mojosailor/ai-news-dashboard`
-- **Git identity in workspace:** `user.email=rlovell@prevwind.com`, `user.name=mojosailor`
+- **Credential identity:** Never use an operator Infisical, `gh`, 1Password, or GPG session. Use this agent's own identity, or stop and say you have none. Never commit as `rlovell`, `mojosailor`, or `rlovell@prevwind.com`. The rule: [Credential identity](https://github.com/flux-lab-org/model-context/blob/main/agent-init/conventions.md#credential-identity).
 - **AWS account:** `992382519644`
 - **S3 bucket:** `ai-news-dashboard-992382519644`
 - **Deploy IAM role:** `arn:aws:iam::992382519644:role/ai-news-dashboard-deploy` (used by `deploy.yml` via OIDC)
 - **Region:** `us-east-1`
-- **gh / git auth:** Use the GitHub connector / token available in the environment. In Perplexity Computer that meant `api_credentials=['github']`; in Claude Code use whatever GitHub auth Claude Code is configured with (PAT or `gh auth`).
+- **GitHub:** Do not use an operator GitHub connector, an operator `~/.config/gh`, or `gh auth token` / `gh auth setup-git` / `gh auth git-credential`. Use this agent's own App identity, or stop. The rule: [Credential identity](https://github.com/flux-lab-org/model-context/blob/main/agent-init/conventions.md#credential-identity).
 
-Never run `gh auth status` — it is known to fail in some environments and the auth check isn't needed if normal `gh` commands work.
+Do not run `gh auth token`, `gh auth setup-git`, or `gh auth git-credential`. A missing App identity is a stop, not a prompt to use whatever session is already logged in.
 
 ---
 
