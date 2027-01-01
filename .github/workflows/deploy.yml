@@ -24,6 +24,16 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      - name: Enforce main-only APPLY for manual dispatch
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" == "refs/heads/main" ]]; then
+            exit 0
+          fi
+          echo "::error title=APPLY refused::Manual apply or deploy runs are allowed only from refs/heads/main (got $GITHUB_REF)."
+          exit 1
       - uses: actions/checkout@v4
 
       - name: Set up Python
